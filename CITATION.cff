@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: The variance of stationary Gaussian zero counts without mixing
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Assaf-Buckley-Feldheim-Zero-Variance
+keywords:
+- Assaf Buckley Feldheim strong conjecture
+- Assaf Buckley Feldheim weak conjecture
+- Gaussian zero crossings
+- stationary Gaussian processes
+- Geman condition
+- Kac Rice
+- second chaos
+- spectral atom
+- additive energy
+- variance of the number of zeroes
+abstract: Under the original nondegeneracy and Geman assumptions, the variance of the real stationary
+  Gaussian zero count is comparable to the triangular integral of (r+r''/sigma^2)^2 times T
+  without any mixing hypothesis. If the only possible atoms are at +/-sigma with total mass
+  a and the integral diverges, the leading constant is sigma^2/(pi^2(1-a^2)). Linear variance
+  has a positive finite limiting slope exactly under the weighted L2 condition.

@@ -1,0 +1,282 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\sg}{\sigma}
+\title[Zero counts without mixing]{The variance of stationary Gaussian zero counts without mixing}
+\subjclass[2020]{Primary 60G15, 60G10. Secondary 42A38, 11B30}
+\keywords{Stationary Gaussian process, zero crossings, Geman condition, Kac--Rice formula, additive energy}
+\hypersetup{pdftitle={The variance of stationary Gaussian zero counts without mixing},
+pdfkeywords={Assaf Buckley Feldheim strong conjecture, zeroes, Gaussian process, critical frequency, spectral atom, variance}}
+\begin{document}
+\begin{abstract}
+We prove the strong and weak forms of the variance conjecture of Assaf, Buckley and Feldheim.
+The comparison with the second chaos holds for every nondegenerate stationary Gaussian process
+under their finite-variance assumption. In the intermediate regime we compute the leading constant,
+including the effect of arbitrary mass at the distinguished pair of frequencies.
+The proof separates a bounded endpoint term in the Kac--Rice formula and uses an additive
+energy estimate to control intervals of large correlation.
+\end{abstract}
+\maketitle
+
+\section{The comparison and the constant}
+Let $f$ be a centered real stationary Gaussian process of variance one, with
+$r(t)=\E f(t)f(0)=\int e^{-it\lambda}\rho(d\lambda)$ and
+$0<\sigma^2=\int\lambda^2\rho(d\lambda)<\infty$.
+Write $N(T)$ for the number of zeros of the continuous version in $[0,T]$.
+As in \cite{ABF} we assume finite variance on bounded intervals, equivalently the Geman condition
+$\int_0^\epsilon(r''(t)-r''(0))\dd t/t<\infty$ for some $\epsilon>0$.
+Exclude $r(t)=\cos(\sigma t)$. Set
+\[
+ g=r+r''/\sigma^2,\qquad M(T)=\int_0^T(1-t/T)g(t)^2\dd t,\qquad
+ a=\rho(\{-\sigma,\sigma\}).
+\]
+\begin{theorem}\label{main}
+Without any mixing assumption,
+\begin{equation}\label{strong}
+                    \Var N(T)\asymp T M(T)\qquad(T\to\infty).
+\end{equation}
+If $\rho$ has no atoms outside $\{-\sigma,\sigma\}$ and $g\notin L^2(\R)$, then
+\begin{equation}\label{sharp}
+        \Var N(T)\sim \frac{\sigma^2}{\pi^2(1-a^2)}T M(T).
+\end{equation}
+If $g\in L^2(\R)$ then $\Var N(T)/T$ has a finite strictly positive limit.
+\end{theorem}
+This proves the strong conjecture following (7) in \cite{ABF} and hence also its weak form.
+The comparison in their (5) was proved there under a mixing condition. Their leading equivalent
+under decay has $a=0$. Their Proposition 11 supplies the lower bound in full generality.
+In particular, replacing $\rho$ by $(1-\theta)\rho+\theta(\delta_{-\sigma}+\delta_\sigma)/2$
+preserves the order for every fixed $0\le\theta<1$, since this multiplies $g$ by $1-\theta$
+and preserves the Geman condition. Starting with a nonatomic spectrum in the superlinear case,
+the ratio of the new variance to the original tends to $(1-\theta)/(1+\theta)$.
+
+Replacing $f(t)$ by $f(t/\sigma)$ reduces the proof to $\sigma=1$.
+If $\rho$ has an atom off $\{-1,1\}$, the signed measure $(1-\lambda^2)\rho(d\lambda)$
+has a nonzero atom. Then $M(T)/T$ tends to half the sum of squares of its atom masses by the
+triangular Fourier kernel and dominated convergence. Proposition 11 of \cite{ABF} and the
+$O(T^2)$ upper bound by unit-interval subdivision prove \eqref{strong}.
+We henceforth have
+\[
+ r(t)=a\cos t+\widehat\eta(t),\qquad 0\le a<1,\qquad\eta\ \text{nonatomic of mass }1-a .
+\]
+For $t>0$ the two values and their two derivatives at $0,t$ have nonsingular covariance. Indeed
+a linear dependence would give an exponential polynomial $A+B\lambda+(C+D\lambda)e^{it\lambda}$
+vanishing on a set of positive nonatomic mass. Such a set has a finite accumulation point,
+and the four functions are linearly independent.
+
+\section{A nonnegative remainder}
+For $t>0$ put
+\[
+ x=r(t),\quad y=r'(t),\quad z=r''(t),\quad
+ D=1-x^2,\quad B=D-y^2,\quad u=-\frac{Dz+xy^2}{B},\quad
+ \Phi(v)=\sqrt{1-v^2}+v\arcsin v .
+\]
+Here $B>0$ and $|u|<1$. Regression on the two values being zero gives conditional derivative
+variances $B/D$ and correlation $u$. The second factorial intensity of the zeros is
+$\pi^{-2} B D^{-3/2}\Phi(u)$ by the Kac--Rice formula and the absolute product moment
+$2\Phi(u)/\pi$ for standard normals of correlation $u$ (integrate in polar coordinates).
+
+We recall why this formula away from the diagonal requires no pathwise derivative hypothesis.
+On a dyadic partition count sign changes. Under refinement their number increases to $N(T)$
+almost surely. Indeed it is bounded by $N(T)$ and the expectations converge to $T/\pi=\E N(T)$
+by $\PP(f(0)f(h)<0)=\arccos r(h)/\pi$ and the mean Rice formula \cite{ABF}.
+Since the count is finite, the point measures with atoms at the left endpoints of sign changes
+converge to the counting measure of the roots. For two mesh intervals away from the diagonal,
+divide the joint crossing probability by the squared mesh size $h^2$. In the joint density of
+the two left values and two forward difference quotients, integrate each value between zero and
+$-h$ times its quotient. On compact lag ranges in $(0,\infty)$ the covariances converge uniformly
+to nonsingular limits, giving uniform Gaussian domination after this substitution.
+The resulting limit is the stated intensity. Riemann sums against continuous off-diagonal tests
+and the integrable bound $N(T)^2$ give the formula as a measure.
+
+Define
+\[
+ G=-y\frac{\arcsin x}{\sqrt D},\qquad
+ H=\frac B{D^{3/2}}\{\Phi(u)-\Phi(x)-(u-x)\arcsin x\}.
+\]
+Then $|G|\le\pi/2$, $H\ge0$, and
+\begin{equation}\label{simple}
+ \frac B{D^{3/2}}\Phi(u)-1=G'+H,\qquad
+ H=(x+z)^2\frac{\sqrt D}{B}
+       \int_0^1\frac{1-s}{\sqrt{1-(x+s(u-x))^2}}\dd s.
+\end{equation}
+Indeed $u-x=-D(z+x)/B$, $\Phi'=\arcsin$, and
+$G'=-y^2/D-(zD+xy^2)\arcsin(x)/D^{3/2}$.
+Taylor's formula gives the second identity. At $z=-x$ the continuous multiplier of $(x+z)^2$
+is $1/(2B)$.
+
+As $t\downarrow0$, $G(t)\to\pi/2$ by $r(t)=1-t^2/2+o(t^2)$ and $r'(t)=-t+o(t)$.
+The intensity is locally integrable up to zero by the second moment assumption.
+Integrate \eqref{simple} first away from zero and pass to the limit using $H\ge0$.
+Since $G=-((\arcsin r)^2)'/2$, the diagonal term $T/\pi$ in the variance cancels and
+\begin{equation}\label{endpoint}
+ \Var N(T)=\frac{(\pi/2)^2-(\arcsin r(T))^2}{\pi^2}
+              +\frac{2}{\pi^2}\int_0^T(T-t)H(t)\dd t .
+\end{equation}
+Moreover
+\begin{equation}\label{local}
+                 \sup_{j\ge0,\ j\in\mathbb Z}\int_j^{j+1}H(t)\dd t<\infty.
+\end{equation}
+In fact the integral of the factorial intensity over this lag interval is bounded by
+$\E[N([0,1])N([j,j+2])]$: integrate the first zero over $[0,1]$ and the positive lag over
+$[j,j+1]$. Cauchy--Schwarz and stationarity give a uniform bound. Now use \eqref{simple} and
+boundedness of $G$.
+
+\section{Exceptional lags}
+We give the Fourier estimate from \cite{Wind} with proof so that the argument is independent
+of the winding results. For a finite measure $\eta$, write $\widehat\eta(t)=\int e^{-itx}\eta(dx)$.
+\begin{lemma}\label{fourth}
+Let $\eta$ be a compactly supported nonatomic probability measure on $\R$.
+Set $p_i=\eta([i/T,(i+1)/T))$ for $i\in\mathbb Z$ and $S_T=\sum_i p_i^2$.
+If $TS_T\to\infty$, then
+\begin{equation}\label{small}
+ \int_{-T}^{T}|\widehat\eta(t)|^4\dd t=o(TS_T).
+\end{equation}
+The assertion holds along any sequence on which $TS_T\to\infty$.
+If $TS_T$ stays bounded the integral is bounded.
+\end{lemma}
+\begin{proof}
+For any finite positive measure $\beta$ put
+$S_T(\beta)=\sum_i\beta([i/T,(i+1)/T))^2$. Then
+\begin{equation}\label{bins}
+ \int_{-T}^T (1-|t|/T)|\widehat\beta(t)|^2\dd t
+ \asymp T S_T(\beta),\qquad
+ \int_{-T}^T|\widehat\beta(t)|^2\dd t\le C T S_T(\beta).
+\end{equation}
+Indeed the triangular integral has kernel $T(\sin(Tx/2)/(Tx/2))^2$, bounded below by $cT$
+on a single bin of differences $|x|\le1/T$. For bins at index distance $j$ the kernel is at
+most $CT/(1+j^2)$. Sum using Cauchy--Schwarz. Doubling $T$ proves the second bound.
+Applied to $\eta*\eta$, it gives an upper bound $CT\|p*p\|_{\ell^2}^2$ for the fourth integral,
+since the sum of two bins meets at most two consecutive bins.
+Young's inequality gives $\|p*p\|_2\le\sqrt{S_T}$.
+
+Suppose, along a sequence with $TS_T\to\infty$, that $\|p*p\|_2\ge c\sqrt{S_T}$ for some $c>0$.
+Write $S=S_T$. Discard entries above $MS$ and below $\epsilon S$. The former have total mass at
+most $1/M$, the latter squared norm at most $\epsilon S$. By Young's inequality the retained
+sequence $b$ satisfies $\|b*b\|_2\ge c\sqrt S/2$ for fixed large $M$ and small $\epsilon$.
+Its support $A$ has size at most $1/(\epsilon S)$. Since
+$\|b*b\|_2^2\le (MS)^4 E(A)$, the number $E(A)$ of solutions to
+$i+j=k+l$ in $A$ is at least $c' S^{-3}$. Hence $|A|\asymp S^{-1}$ and $E(A)\gtrsim |A|^3$.
+By the Balog--Szemer\'edi--Gowers and Freiman theorems in the integers \cite{TV},
+a subset $A'\subset A$ of size $\gtrsim S^{-1}$ lies in a generalized arithmetic progression
+\[
+ P=\left\{b_0+\sum_{\ell=1}^r k_\ell b_\ell:0\le k_\ell<L_\ell,\ k_\ell\in\mathbb Z\right\},
+ \qquad r=O(1),\qquad \prod_\ell L_\ell=O(S^{-1}).
+\]
+Here all implicit constants may depend on $c$. Properness is unnecessary.
+
+Choose one representation per element of $A'$. Pass to a subsequence with fixed rank and each
+length either fixed or tending to infinity. Freeze the fixed coordinates on a slice retaining a
+fixed positive fraction of the selected representations. Denote the resulting selected set by $A''$.
+Let $\gamma_T$ be the law of the progression divided by $T$ on this slice, using independent
+uniform coordinates. A fixed positive fraction lies in a fixed compact interval since it represents
+$A''/T$. For each varying coordinate, conditioning on the others shows that $L_\ell |b_\ell|/T$
+is bounded. Indeed an interval of length $D$ catches at most $1+DT/|b_\ell|$ values if
+$b_\ell\ne0$. The translated origin is therefore bounded too. After passing to limits of the
+origin and the scaled steps $L_\ell b_\ell/T$, the weak limit of $\gamma_T$ is a translate of a
+convolution of uniform interval laws, allowing zero lengths. It is either absolutely continuous or
+a single atom.
+
+On the other hand $\sum_{i\in A''}p_i\delta_{i/T}$ has mass bounded below and is dominated by
+$C\gamma_T$. It has a nonzero subsequential limit, dominated also by the singular part of $\eta$.
+Indeed moving points to bin endpoints changes distances by at most $1/T$ and the selected bins
+have total length $O(1/(TS))\to0$, so their absolutely continuous mass vanishes.
+A nonzero singular nonatomic measure cannot be dominated by either possible limit of $\gamma_T$.
+This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lags}
+If $M(T)\to\infty$, then for every $\epsilon>0$ all but $o(M(T))$ unit intervals
+$[j,j+1]$, $0\le j\le T$ integral, satisfy throughout
+\begin{equation}\label{good}
+ \max\{|r(t)-a\cos t|,\ |r'(t)+a\sin t|,\ |r''(t)+a\cos t|\}\le\epsilon .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any nonnegative smooth compactly supported cutoff $\chi$ vanishing near $\{-1,1\}$
+put $\beta=\chi\eta$. Then
+\[
+       T S_T(\beta)\le C_\chi(1+M(T)).
+\]
+Indeed by \eqref{bins} at $T/2$ and subdivision, it suffices to bound the squared Fourier
+integral on $[-T/2,T/2]$. Now $\widehat\beta$ is the convolution of $g$ with a Schwartz
+function, since $\beta=\chi(\lambda)(1-\lambda^2)^{-1}(1-\lambda^2)\rho$.
+Use Young's inequality on $g$ restricted to $[-3T/4,3T/4]$, whose squared norm is at most
+$8M(T)$. The remainder contributes $O(1)$ by rapid decay and boundedness of $g$.
+Consequently $\int_{-2T}^{2T}|\widehat\beta|^4=o(M(T))$ by Lemma~\ref{fourth}
+and $S_{2T}(\beta)\le S_T(\beta)$. To justify this on every sequence, pass to a subsequence
+on which $2T S_{2T}(\beta)$ stays bounded or tends to infinity, normalizing $\beta$ if nonzero.
+
+Each of the first three transforms $(\widehat\eta)^{(l)}$, $l=0,1,2$, can be approximated
+uniformly to within $\epsilon/4$ by a fixed finite linear combination of such transforms
+$\widehat\beta$. Indeed cut off the tails and small neighborhoods of $\{-1,1\}$, using the
+second moment and nonatomicity. On the remaining compact set a signed smooth weight times
+the cutoff is a difference of two nonnegative smooth cutoffs, up to a constant phase.
+Thus the set in $[-2T,2T]$ where any of the three moduli exceeds $\epsilon/2$ has length
+$o(M(T))$. These transforms are uniformly continuous as Fourier transforms of finite measures.
+Each bad unit interval therefore contains a subinterval of length bounded below in terms of
+$\epsilon$ on which some modulus exceeds $\epsilon/2$. This proves the lemma.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+On the circle $(x,y,z)=(a\cos t,-a\sin t,-a\cos t)$ one has $B=1-a^2>0$ and $u=x$.
+The multiplier in \eqref{simple} is continuous on a neighborhood of this compact set.
+On the good intervals in \eqref{good} this gives, uniformly,
+\[
+                H(t)=\left(\frac1{2(1-a^2)}+o_{\epsilon\downarrow0}(1)\right)g(t)^2 .
+\]
+If $M(T)\to\infty$, the remaining intervals contribute $o(M(T))$ to both integrals
+with weight $(1-t/T)$, by Lemma~\ref{lags}, \eqref{local} and boundedness of $g$.
+Take $T\to\infty$ and then $\epsilon\downarrow0$ in \eqref{endpoint} to obtain \eqref{sharp}.
+
+Otherwise $g\in L^2$ by monotone convergence. Plancherel implies that $(1-\lambda^2)\rho$
+has an $L^2$ density. Hence $\eta$ is absolutely continuous, and $\widehat\eta$ and the first
+two derivatives vanish at infinity. The same multiplier is bounded on the tail, giving
+$\int_0^\infty H<\infty$. This integral is positive since $g$ is not identically zero
+and $\Phi$ is strictly convex. By \eqref{endpoint} the variance divided by $T$ converges to
+$2\pi^{-2}\int_0^\infty H$. Since $M(T)$ tends to a positive finite constant, this proves
+\eqref{strong} in the remaining case. Restoring the time scale proves the theorem.
+\hfill$\square$
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{ABF} E. Assaf, J. Buckley and N. Feldheim,
+\emph{An asymptotic formula for the variance of the number of zeroes of a stationary Gaussian process},
+Probab. Theory Related Fields \textbf{187} (2023), 999--1036.
+\href{https://doi.org/10.1007/s00440-023-01218-4}{doi:10.1007/s00440-023-01218-4}.
+\href{https://arxiv.org/abs/2101.04052}{arXiv:2101.04052}.
+\bibitem{Wind} Z. Liu, \emph{Limit laws for Gaussian winding with superlinear variance},
+\href{https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Winding-Limit-Laws}{companion preprint}, 2026.
+\bibitem{TV} T. Tao and V. Vu, \emph{Additive Combinatorics}, Cambridge Studies in Advanced
+Mathematics 105, Cambridge University Press, 2006, Chapters 2 and 5.
+\end{thebibliography}
+\end{document}
