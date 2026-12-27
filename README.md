@@ -1,6 +1,6 @@
 # The variance of stationary Gaussian zero counts without mixing
 
-Zhouding Liu · 27 December 2026 · AI-assisted research preprint without independent peer review.
+Zhouding Liu · 27 December 2026 · Research preprint without independent peer review.
 
 [PDF](Zeroes.pdf) · [LaTeX](Zeroes.tex) · [Machine-readable theorem](result.json) · [Citation](CITATION.cff)
 
